@@ -3,10 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jracing</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>Quick Type</title>
+  <link rel="stylesheet" href="styles.css?v=fullscreen-clock">
 </head>
 <body>
-  <script src="script.js"></script>
+  <main class="app">
+    <section class="menu-screen" id="menu-screen" aria-label="Quick Type menu">
+      <h1>Quick Type</h1>
+      <button class="play-button" id="play-button" type="button" aria-label="Play typing test">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z"></path>
+        </svg>
+      </button>
+      <button class="display-button" id="display-button" type="button">Display</button>
+    </section>
+    <section class="display-screen" id="display-screen" aria-label="Network-synchronized clock" hidden>
+      <div class="clock-face" aria-label="Local time">
+        <div class="clock-group" id="clock-hours" role="group" aria-label="Hour digits"></div>
+        <span class="clock-separator" aria-hidden="true">:</span>
+        <div class="clock-group" id="clock-minutes" role="group" aria-label="Minute digits"></div>
+        <span class="clock-period" id="clock-period"></span>
+      </div>
+    </section>
+    <section class="test-card" id="test-card" tabindex="0" aria-label="Typing test. Click here and type the displayed text." hidden>
+      <header class="test-header">
+        <button class="back-button" id="test-back-button" type="button" aria-label="Return to menu">Back</button>
+        <h1>quick type</h1>
+        <div class="timer" id="timer" aria-live="polite">30</div>
+      </header>
+      <section class="typing-area" id="typing-area" aria-label="Text to type"></section>
+      <section class="results" id="results" aria-live="polite" hidden>
+        <div><strong id="wpm">0</strong><span> wpm</span></div>
+        <div><strong id="accuracy">0%</strong><span> accuracy</span></div>
+      </section>
+      <p class="hint" id="hint">Type any letter to begin</p>
+    </section>
+  </main>
+  <script src="script.js?v=fullscreen-clock"></script>
 </body>
 </html>
